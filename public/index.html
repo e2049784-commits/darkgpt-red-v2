@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DARKGPT RED</title>
+<style>
+:root {
+  color-scheme: dark;
+  --red: #ff263d;
+  --bg: #09090d;
+  --panel: #111116;
+  --line: #28232a;
+  --muted: #89858f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #f5f2f4;
+  font-family: Inter, Arial, sans-serif;
+  min-height: 100vh;
+}
+header {
+  height: 70px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: #0c0b10;
+}
+.logo { font-size: 19px; font-weight: 900; letter-spacing: 2px; }
+.logo span { color: var(--red); }
+.status { color: #aaa; font-size: 12px; }
+.dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  background: #35d58a;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 35px 20px 150px;
+}
+.hero { text-align: center; padding: 45px 10px 35px; }
+.symbol {
+  width: 65px; height: 65px;
+  margin: auto auto 20px;
+  border: 1px solid #6d1d2b;
+  border-radius: 20px;
+  display: grid; place-items: center;
+  color: var(--red);
+  font-size: 30px;
+  background: #1b0c12;
+  box-shadow: 0 0 35px #ff263d18;
+}
+h1 { margin: 0; font-size: clamp(28px, 6vw, 43px); }
+h1 span { color: var(--red); }
+.subtitle { color: var(--muted); margin-top: 12px; }
+.suggestions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 10px 0 30px;
+}
+.suggestion {
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: #eee;
+  border-radius: 13px;
+  padding: 16px;
+  cursor: pointer;
+  transition: .2s;
+}
+.suggestion:hover { border-color: var(--red); transform: translateY(-2px); }
+.suggestion small { display: block; color: var(--muted); margin-top: 6px; }
+#chat { display: flex; flex-direction: column; gap: 18px; }
+.message {
+  max-width: 85%;
+  padding: 15px 18px;
+  border-radius: 15px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.user {
+  align-self: flex-end;
+  background: #35131d;
+  border: 1px solid #65202e;
+}
+.ai {
+  align-self: flex-start;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.ai-label {
+  display: block;
+  color: var(--red);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 7px;
+}
+.composer-wrap {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  padding: 20px;
+  background: linear-gradient(transparent, var(--bg) 25%);
+}
+.composer {
+  max-width: 850px;
+  margin: auto;
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  background: #15141a;
+  border: 1px solid #393039;
+  border-radius: 17px;
+  box-shadow: 0 10px 50px #0009;
+}
+textarea {
+  flex: 1;
+  resize: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: white;
+  padding: 12px;
+  font: inherit;
+  min-height: 46px;
+  max-height: 140px;
+}
+button#send {
+  width: 48px; height: 46px;
+  border: 0; border-radius: 12px;
+  background: var(--red);
+  color: white; font-size: 20px;
+  cursor: pointer;
+}
+button:disabled { opacity: .5; cursor: wait !important; }
+.note {
+  text-align: center;
+  color: #69656d;
+  font-size: 11px;
+  margin-top: 10px;
+}
+@media(max-width:600px) {
+  header { padding: 0 15px; }
+  main { padding: 20px 13px 140px; }
+  .hero { padding: 35px 5px 25px; }
+  .suggestions { grid-template-columns: 1fr; }
+  .message { max-width: 94%; }
+  .composer-wrap { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">DARKGPT <span>RED</span></div>
+  <div class="status"><i class="dot"></i>AI SYSTEM</div>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="symbol">✦</div>
+    <h1>Добро пожаловать в <span>DARKGPT</span></h1>
+    <div class="subtitle">Твой интеллектуальный ИИ-помощник</div>
+  </section>
+
+  <section class="suggestions" id="suggestions">
+    <button class="suggestion" data-prompt="Расскажи интересный факт">
+      ✦ Интересный факт
+      <small>Узнай что-нибудь новое</small>
+    </button>
+    <button class="suggestion" data-prompt="Помоги написать программу на Python">
+      &lt;/&gt; Написать код
+      <small>Помощь с программированием</small>
+    </button>
+    <button class="suggestion" data-prompt="Составь план изучения английского">
+      ◈ План обучения
+      <small>Поставь цель и достигни её</small>
+    </button>
+    <button class="suggestion" data-prompt="Придумай необычную идею для проекта">
+      ⚡ Идея проекта
+      <small>Начни что-то новое</small>
+    </button>
+  </section>
+
+  <section id="chat"></section>
+</main>
+
+<div class="composer-wrap">
+  <form class="composer" id="form">
+    <textarea id="input" placeholder="Напиши сообщение DARKGPT..." rows="1"></textarea>
+    <button id="send" type="submit">➤</button>
+  </form>
+  <div class="note">DARKGPT RED · Ответы генерируются искусственным интеллектом</div>
+</div>
+
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("input");
+const send = document.getElementById("send");
+const history = [];
+
+function addMessage(text, type) {
+  const box = document.createElement("div");
+  box.className = "message " + type;
+
+  if (type === "ai") {
+    const label = document.createElement("span");
+    label.className = "ai-label";
+    label.textContent = "DARKGPT RED";
+    box.appendChild(label);
+  }
+
+  box.appendChild(document.createTextNode(text));
+  chat.appendChild(box);
+  window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+  return box;
+}
+
+async function ask(text) {
+  text = text.trim();
+  if (!text || send.disabled) return;
+
+  document.getElementById("hero").style.display = "none";
+  document.getElementById("suggestions").style.display = "none";
+
+  addMessage(text, "user");
+  history.push({ role: "user", content: text });
+  input.value = "";
+  send.disabled = true;
+
+  const loading = addMessage("Думаю...", "ai");
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: history })
+    });
+
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Ошибка сервера");
+
+    loading.lastChild.textContent = data.reply;
+    history.push({ role: "assistant", content: data.reply });
+  } catch (error) {
+    loading.lastChild.textContent = "Ошибка: " + error.message;
+  } finally {
+    send.disabled = false;
+    input.focus();
+  }
+}
+
+document.getElementById("form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  ask(input.value);
+});
+
+input.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    ask(input.value);
+  }
+});
+
+document.querySelectorAll(".suggestion").forEach((button) => {
+  button.addEventListener("click", () => ask(button.dataset.prompt));
+});
+</script>
+</body>
+</html>
